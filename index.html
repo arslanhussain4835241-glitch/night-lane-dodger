@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Night Lane — 4-Lane Highway Dodger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..700,0..1,0" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Ambient Synthwave Background Glows -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow glow-violet"></div>
+    <div class="glow glow-crimson"></div>
+    <div class="glow glow-cyan"></div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36" fill="none">
+            <rect x="2" y="2" width="36" height="36" rx="8" fill="#121829" stroke="#00E5FF" stroke-opacity="0.45" stroke-width="1.5" />
+            <path d="M12 31L16 9M28 31L24 9" stroke="#2DE2E6" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 3" />
+            <rect x="15.5" y="13" width="9" height="16" rx="3" fill="#FF1E56" />
+            <rect x="17" y="15" width="6" height="4" rx="1" fill="#0E1526" />
+            <circle cx="17" cy="13.8" r="1" fill="#E8FCFF" />
+            <circle cx="23" cy="13.8" r="1" fill="#E8FCFF" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <span class="brand-title">NIGHT LANE</span>
+            <span class="brand-badge">4-LANE DODGER</span>
+          </div>
+          <span class="brand-subtitle">Twilight Highway Arcade</span>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <button type="button" class="nav-pill active" id="nav-start" data-nav="start">Start</button>
+        <button type="button" class="nav-pill" id="nav-play" data-nav="play">Play</button>
+        <button type="button" class="nav-pill" id="nav-achievements" data-nav="achievements">Achievements</button>
+        <button type="button" class="nav-pill" id="nav-rules" data-nav="rules">Rules</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="best-pill" title="Local Best Score">
+          <span class="best-pill-label">BEST</span>
+          <span class="best-pill-value tabular-nums" id="header-best">00,000</span>
+        </div>
+        <button type="button" class="icon-btn" id="btn-music" aria-label="Toggle synthwave music" title="Toggle Music">
+          <span class="material-symbols-outlined">music_note</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-mute" aria-label="Mute or unmute audio" title="Mute / Unmute (M)">
+          <span class="material-symbols-outlined" id="mute-icon">volume_up</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-pause-header" aria-label="Pause or resume game" title="Pause (P / Esc)">
+          <span class="material-symbols-outlined" id="pause-icon">pause</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Stage -->
+  <main class="stage-shell">
+    <!-- Compact Corner / Top Telemetry Ribbon -->
+    <section class="hud-ribbon" aria-label="Game Telemetry">
+      <div class="hud-group">
+        <div class="hud-stat">
+          <span class="hud-label">
+            <span class="live-dot" aria-hidden="true"></span>
+            SCORE
+          </span>
+          <div class="hud-val-row">
+            <span class="hud-score tabular-nums" id="hud-score">00000</span>
+            <span class="hud-unit">PTS</span>
+          </div>
+        </div>
+        <div class="hud-divider"></div>
+        <div class="hud-stat">
+          <span class="hud-label">BEST</span>
+          <div class="hud-val-row">
+            <span class="hud-best tabular-nums" id="hud-best">0</span>
+            <span class="hud-unit muted">PTS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-group hud-center-stats">
+        <div class="telemetry-chip">
+          <span class="material-symbols-outlined chip-icon cyan">speed</span>
+          <div class="chip-stack">
+            <span class="chip-main tabular-nums"><span id="hud-speed">55</span> <small>MPH</small></span>
+            <span class="chip-sub" id="hud-speed-mode">AUTO CRUISE</span>
+          </div>
+        </div>
+        <div class="telemetry-chip hide-xs">
+          <span class="material-symbols-outlined chip-icon amber">timer</span>
+          <div class="chip-stack">
+            <span class="chip-main tabular-nums" id="hud-time">00:00</span>
+            <span class="chip-sub"><span id="hud-dist">0</span> M</span>
+          </div>
+        </div>
+        <div class="telemetry-chip hide-sm">
+          <span class="material-symbols-outlined chip-icon crimson">flash_on</span>
+          <div class="chip-stack">
+            <span class="chip-main tabular-nums" id="hud-close-calls">0</span>
+            <span class="chip-sub">CLOSE CALLS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievement Unlock Toast -->
+    <div class="toast-banner hidden" id="achievement-toast" role="status" aria-live="polite">
+      <span class="material-symbols-outlined toast-icon">emoji_events</span>
+      <div class="toast-copy">
+        <span class="toast-kicker">ACHIEVEMENT UNLOCKED</span>
+        <strong class="toast-title" id="toast-title">Road Runner</strong>
+      </div>
+    </div>
+
+    <!-- 4-Lane Highway Canvas Container -->
+    <div class="canvas-stage">
+    <section class="highway-frame" id="highway-frame">
+      <canvas id="game-canvas" aria-label="4-Lane Night Highway Game Canvas"></canvas>
+    </section>
+
+      <!-- START SCREEN OVERLAY (over live highway preview) -->
+      <div class="overlay-backdrop" id="overlay-start">
+        <div class="modal-card start-card">
+          <div class="pill-tag">
+            <span class="live-dot"></span>
+            LIVE HIGHWAY PREVIEW
+          </div>
+          <h1 class="hero-title">NIGHT LANE</h1>
+          <p class="hero-subtitle">
+            Pilot your red sports car down a four-lane twilight highway. Dodge oncoming traffic, skim close for bonus points, and survive as pace climbs.
+          </p>
+
+          <div class="start-stats-row">
+            <div class="mini-stat">
+              <span class="mini-label">YOUR BEST</span>
+              <span class="mini-val tabular-nums" id="start-best-score">0 PTS</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-label">ACHIEVEMENTS</span>
+              <span class="mini-val tabular-nums" id="start-ach-count">0 / 6</span>
+            </div>
+          </div>
+
+          <button type="button" class="btn-primary-cta" id="btn-play">
+            <span class="material-symbols-outlined">play_arrow</span>
+            PLAY NOW
+          </button>
+
+          <div class="controls-strip">
+            <span><kbd>A</kbd><kbd>D</kbd> or <kbd>←</kbd><kbd>→</kbd> Steer</span>
+            <span><kbd>W</kbd>/<kbd>S</kbd> or <kbd>↑</kbd>/<kbd>↓</kbd> Speed</span>
+            <span><kbd>P</kbd> Pause</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAUSE OVERLAY -->
+      <div class="overlay-backdrop hidden" id="overlay-pause">
+        <div class="modal-card pause-card">
+          <div class="modal-icon-box cyan">
+            <span class="material-symbols-outlined">pause_circle</span>
+          </div>
+          <h2 class="modal-title">CRUISE PAUSED</h2>
+          <p class="modal-desc">Your run is frozen safely. Catch your breath and jump right back in.</p>
+
+          <div class="summary-grid">
+            <div class="summary-cell">
+              <span class="summary-label">SCORE</span>
+              <span class="summary-value tabular-nums" id="pause-score">0</span>
+            </div>
+            <div class="summary-cell">
+              <span class="summary-label">TIME</span>
+              <span class="summary-value tabular-nums" id="pause-time">00:00</span>
+            </div>
+            <div class="summary-cell">
+              <span class="summary-label">DISTANCE</span>
+              <span class="summary-value tabular-nums" id="pause-dist">0 M</span>
+            </div>
+            <div class="summary-cell">
+              <span class="summary-label">CLOSE CALLS</span>
+              <span class="summary-value tabular-nums" id="pause-close">0</span>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn-primary-cta" id="btn-resume">
+              <span class="material-symbols-outlined">play_arrow</span>
+              RESUME
+            </button>
+            <button type="button" class="btn-secondary-cta" id="btn-pause-restart">
+              <span class="material-symbols-outlined">restart_alt</span>
+              RESTART
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- GAME OVER ARCADE OVERLAY -->
+      <div class="overlay-backdrop crash-backdrop hidden" id="overlay-gameover">
+        <div class="crash-bg-pulse" aria-hidden="true"></div>
+        <div class="modal-card gameover-card">
+          <div class="new-best-banner hidden" id="gameover-new-best">
+            <span class="material-symbols-outlined">workspace_premium</span>
+            NEW HIGH SCORE!
+          </div>
+          <h2 class="gameover-heading">GAME OVER</h2>
+          <p class="modal-desc">Impact detected. Keep your eyes on the oncoming headlights.</p>
+
+          <div class="gameover-scores">
+            <div class="score-box primary">
+              <span class="summary-label">FINAL SCORE</span>
+              <span class="big-score tabular-nums" id="gameover-score">0</span>
+            </div>
+            <div class="score-box amber">
+              <span class="summary-label">BEST SCORE</span>
+              <span class="big-score tabular-nums" id="gameover-best">0</span>
+            </div>
+          </div>
+
+          <div class="summary-grid three">
+            <div class="summary-cell">
+              <span class="summary-label">DISTANCE</span>
+              <span class="summary-value tabular-nums" id="gameover-dist">0 M</span>
+            </div>
+            <div class="summary-cell">
+              <span class="summary-label">SURVIVED</span>
+              <span class="summary-value tabular-nums" id="gameover-time">00:00</span>
+            </div>
+            <div class="summary-cell">
+              <span class="summary-label">CLOSE CALLS</span>
+              <span class="summary-value tabular-nums" id="gameover-close">0</span>
+            </div>
+          </div>
+
+          <div class="unlocked-run-box hidden" id="gameover-unlocked-box">
+            <span class="summary-label">UNLOCKED THIS RUN</span>
+            <div class="unlocked-chips" id="gameover-unlocked-list"></div>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn-primary-cta" id="btn-play-again">
+              <span class="material-symbols-outlined">replay</span>
+              PLAY AGAIN
+            </button>
+            <button type="button" class="btn-secondary-cta" id="btn-back-menu">
+              START SCREEN
+            </button>
+          </div>
+          <span class="shortcut-hint">Press <kbd>R</kbd> or <kbd>Enter</kbd> to Play Again</span>
+        </div>
+      </div>
+
+      <!-- ACHIEVEMENTS MODAL -->
+      <div class="overlay-backdrop hidden" id="overlay-achievements">
+        <div class="modal-card wide-card">
+          <div class="modal-header-bar">
+            <div>
+              <span class="pill-tag inline">CAREER MILESTONES</span>
+              <h2 class="modal-title left">Achievements</h2>
+            </div>
+            <button type="button" class="icon-btn" id="btn-close-achievements" aria-label="Close achievements">
+              <span class="material-symbols-outlined">close</span>
+            </button>
+          </div>
+          <div class="achievements-grid" id="achievements-list"></div>
+          <div class="career-footer" id="career-stats-footer"></div>
+        </div>
+      </div>
+
+      <!-- RULES & CONTROLS MODAL -->
+      <div class="overlay-backdrop hidden" id="overlay-rules">
+        <div class="modal-card wide-card">
+          <div class="modal-header-bar">
+            <div>
+              <span class="pill-tag inline">HOW TO PLAY</span>
+              <h2 class="modal-title left">Rules &amp; Controls</h2>
+            </div>
+            <button type="button" class="icon-btn" id="btn-close-rules" aria-label="Close rules">
+              <span class="material-symbols-outlined">close</span>
+            </button>
+          </div>
+          <div class="rules-grid">
+            <div class="rule-item">
+              <strong>1. Stay Alive in 4 Lanes</strong>
+              <p>Pilot your red sports car across four lanes. Any collision with oncoming traffic ends the run immediately.</p>
+            </div>
+            <div class="rule-item">
+              <strong>2. Fair Traffic Guarantee</strong>
+              <p>Each wave spawns 1–3 oncoming vehicles with slight speed variation, always leaving at least one reachable safe lane.</p>
+            </div>
+            <div class="rule-item">
+              <strong>3. Close-Call Bonuses</strong>
+              <p>Skim past oncoming vehicles cleanly to trigger a <em>CLOSE CALL!</em> bonus (+75 PTS) and progress toward Close Shaver.</p>
+            </div>
+            <div class="rule-item">
+              <strong>4. Controls &amp; Hybrid Speed</strong>
+              <p>Steer with <kbd>A</kbd>/<kbd>D</kbd>, <kbd>←</kbd>/<kbd>→</kbd>, swipe gestures, or touch buttons. Hold <kbd>W</kbd>/<kbd>↑</kbd> to accelerate or <kbd>S</kbd>/<kbd>↓</kbd> to brake within safe limits.</p>
+            </div>
+          </div>
+          <label class="toggle-row">
+            <input type="checkbox" id="toggle-reduced-motion" />
+            <span>Reduced Motion (disables screen shake &amp; speed wind lines)</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Responsive Touch & Action Controls -->
+    <section class="controls-bar" aria-label="Driving Controls">
+      <button type="button" class="steer-pad left" id="btn-steer-left">
+        <span class="pad-icon"><span class="material-symbols-outlined">arrow_back</span></span>
+        <span class="pad-text">
+          <strong>Steer Left</strong>
+          <small>Swipe Left</small>
+        </span>
+        <span class="key-chips"><kbd>A</kbd><kbd>←</kbd></span>
+      </button>
+
+      <div class="speed-pads">
+        <button type="button" class="speed-btn boost" id="btn-boost" aria-label="Hold to accelerate">
+          <span class="material-symbols-outlined">keyboard_double_arrow_up</span>
+          <span>BOOST</span>
+        </button>
+        <button type="button" class="speed-btn brake" id="btn-brake" aria-label="Hold to brake">
+          <span class="material-symbols-outlined">keyboard_double_arrow_down</span>
+          <span>BRAKE</span>
+        </button>
+      </div>
+
+      <button type="button" class="steer-pad right" id="btn-steer-right">
+        <span class="key-chips"><kbd>D</kbd><kbd>→</kbd></span>
+        <span class="pad-text right-align">
+          <strong>Steer Right</strong>
+          <small>Swipe Right</small>
+        </span>
+        <span class="pad-icon crimson"><span class="material-symbols-outlined">arrow_forward</span></span>
+      </button>
+    </section>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

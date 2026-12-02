@@ -1,0 +1,10 @@
+{
+  "name": "night-lane-dodger",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "4-Lane Car Dodging Game — Night Lane",
+  "scripts": {
+    "test": "node --test tests/simulation.test.js",
+    "start": "npx serve -s . -l 4173"
+  }
+}
